@@ -97,7 +97,8 @@ class ProdutoPdoRepository implements ProdutoRepository
 
     public function delete(Produto $produto): bool
     {
-        $stmt = $this->pdo->query('DELETE FROM produtos WHERE id = ?');
+        $sql = 'DELETE FROM produtos WHERE id = ?';
+        $stmt = $this->pdo->prepare($sql);
         return $stmt->execute([
             $produto->getId()
         ]);
