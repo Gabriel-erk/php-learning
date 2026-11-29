@@ -56,7 +56,7 @@ $produtos = $produtoPdoRepository->index();
                     <td><a class="botao-editar" href="editar-produto.html">Editar</a></td>
                     <td>
                         <!-- importante realizar a exclusão com o método POST (ou delete em laravel) pois estamos manipulando o banco de dados (possui informações sensíveis) e ao utilizar o get, as informações vão ficando salvas no 'cache' do navegador, o que pode acarretar em um cenário onde essa mesma requisição (de exclusão de um registro no banco) seja executada várias vezes -->
-                        <form method="post" action="excluir-produto.php">
+                        <form method="post" action="crud-operations/excluir-produto.php">
                                 <!-- type hidden fará com que este input abaixo esteja presente na página HTML, porém ele não será VISÍVEL para o usuário, este campo estará OCULTO (poderá ser visto apenas em caso de inspecionarem a página e etc, caso este campo tivesse o tipo number ou text, ele ocuparia um certo espaço na tela, coisa que não queremos, já que a única funcionalidade do campo abaixo é permitir que possamos enviar o valor do id do produto para o arquivo de exclusão (especificado no nosso action) QUANDO o usuário clicar no botão de excluir abaixo deste input do type hidden  -->
                             <input type="hidden" name="id" value="<?= $produto->getId() ?>">
                             <input type="submit" class="botao-excluir" value="Excluir">
@@ -66,7 +66,7 @@ $produtos = $produtoPdoRepository->index();
             <?php endforeach; ?>
             </tbody>
         </table>
-        <a class="botao-cadastrar" href="cadastrar-produto.html">Cadastrar produto</a>
+        <a class="botao-cadastrar" href="cadastrar-produto.php">Cadastrar produto</a>
         <form action="#" method="post">
             <input type="submit" class="botao-cadastrar" value="Baixar Relatório"/>
         </form>

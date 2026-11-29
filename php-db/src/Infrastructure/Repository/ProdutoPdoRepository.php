@@ -75,6 +75,14 @@ class ProdutoPdoRepository implements ProdutoRepository
         );
     }
 
+    public function save(array $produto): bool
+    {
+        $sql = 'INSERT INTO produtos (tipo, nome, descricao, imagem, preco)
+                VALUES(:tipo, :nome, :descricao, :imagem, :preco)';
+        $stmt = $this->pdo->prepare($sql);
+        return true;
+    }
+
     public function update(Produto $produto): bool
     {
         $produto = $this->findById($produto->getId());
