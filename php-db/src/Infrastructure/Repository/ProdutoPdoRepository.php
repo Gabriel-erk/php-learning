@@ -80,7 +80,13 @@ class ProdutoPdoRepository implements ProdutoRepository
         $sql = 'INSERT INTO produtos (tipo, nome, descricao, imagem, preco)
                 VALUES(:tipo, :nome, :descricao, :imagem, :preco)';
         $stmt = $this->pdo->prepare($sql);
-        return true;
+        return $stmt->execute([
+            ':tipo' => $produto['tipo'],
+            ':nome' => $produto['nome'],
+            ':descricao' => $produto['descricao'],
+            ':imagem' => $produto['imagem'],
+            ':preco' => $produto['preco']
+        ]);
     }
 
     public function update(Produto $produto): bool

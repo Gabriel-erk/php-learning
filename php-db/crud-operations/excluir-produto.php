@@ -16,5 +16,5 @@ $produto = $produtoPdoRepository->findById($_POST['id']);
 $produtoPdoRepository->delete($produto);
 //função header nos permite passar valores para os cabeçalhos
 // um dos cabeçalhos se chama Location, onde o seu valor, é a URL/arquivo que queremos redirecionar o usuário, então, sempre que o usuário chegar até este arquivo aqui, ele será redirecionado para a URL/arquivo que estamos passando para o cabeçalho abaixo (a página inicial de admin)
-//estou dizendo que quero ir para o arquivo de admin.php, logo, minha url padrão é: http:// + onde quero abrir o servidor (localhost):portaQueQueroAbrirOservidor (8081/8080), então, quando o valor abaixo (admin.php) for passado ao cabeçalho (Location) a url ficará: http://localhost:8081/admin.php
-header('Location: admin.php');
+//estou dizendo que quero ir para o arquivo de admin.php, logo, a minha url padrão é: http:// + onde quero abrir o servidor (localhost):portaQueQueroAbrirOservidor (8081/8080), então, quando o valor abaixo (admin.php) for passado ao cabeçalho (Location) a url ficará: http://localhost:8081/admin.php
+header('Location: ../admin.php');

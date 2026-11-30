@@ -20,7 +20,7 @@
         <img class="ornaments" src="img/ornaments-coffee.png" alt="ornaments">
     </section>
     <section class="container-form">
-        <form action="#" method="post">
+        <form action="crud-operations/cadastrar-produto.php" method="post">
 
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="nome" placeholder="Digite o nome do produto" required>
@@ -44,8 +44,8 @@
             <input type="file" name="imagem" accept="image/*" id="imagem" placeholder="Envie uma imagem">
 
             <input type="submit" name="cadastro" class="botao-cadastrar" value="Cadastrar produto"/>
+            <a class="botao-cadastrar" href="admin.php" style="text-align: center; margin-bottom: 20px">Voltar</a>
         </form>
-
     </section>
 </main>
 
