@@ -5,7 +5,7 @@ namespace Src\Domain\Model;
 class Produto
 {
     // readonly em $id, já que não é possível ficar alterando deliberadamente o valor do atributo id do nosso objeto (baseado na regra de negócio deste sistema)
-    public function __construct(private readonly int $id, private string $tipo, private string $nome, private string $descricao, private string $imagem, private float $preco)
+    public function __construct(private readonly int $id, private string $tipo, private string $nome, private string $descricao, private string $imagem = 'logo-serenatto.png', private float $preco)
     {
 
     }

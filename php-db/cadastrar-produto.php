@@ -1,3 +1,34 @@
+<?php
+
+require_once 'src/Domain/Model/Produto.php';
+require_once 'src/Domain/Repository/ProdutoRepository.php';
+require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
+require_once 'src/Infrastructure/Repository/ProdutoPdoRepository.php';
+
+use Src\Infrastructure\Persistence\ConnectionCreator;
+use Src\Infrastructure\Repository\ProdutoPdoRepository;
+
+$pdo = ConnectionCreator::CreateConnection();
+$produtoPdoRepository = new ProdutoPdoRepository($pdo);
+
+// para evitar um cenário onde tentamos inserir um registo no banco sem possuir as informações dele (pois, se estivermos entrando pela primeira vez, na página, que tipo de requisição teremos enviado? logo, para tentar evitar criar um array com informações vazias, verificamos através do método isset() se a váriavel SUPERGLOBAL existe e possui a chave 'cadastro' nela, chave essa, que pertence ao input do type 'submit', nosso famoso botão de enviar informações da requisição, logo, toda vez que clicarmos nele, a requisição for enviada para está página novamente, verificamos se a chave/nameDoInputButton existe no if abaixo, caso sim, criamos o array com as informaçõs do produto e depois inserimos no banco)
+if (isset($_POST['cadastro'])) {
+
+    $produto = [
+            'tipo' => $_POST['tipo'],
+            'nome' => $_POST['nome'],
+            'descricao' => $_POST['descricao'],
+            'imagem' => $_POST['imagem'],
+            'preco' => $_POST['preco']
+    ];
+
+    $produtoPdoRepository->save($produto);
+    // ao entrar neste if e chegar até a linha abaixo, ele redirecionará o usuário para a página de admin.php
+    header('Location: admin.php');
+}
+
+?>
+
 <!doctype html>
 <html lang="pt-br">
 <head>
@@ -20,7 +51,8 @@
         <img class="ornaments" src="img/ornaments-coffee.png" alt="ornaments">
     </section>
     <section class="container-form">
-        <form action="crud-operations/cadastrar-produto.php" method="post">
+        <!-- não é necessário um action aqui, pois ao clicarmos em enviar (que enviará uma requisição contendo todas as informações do formulário abaixo), a requisição, sem um action será enviada diretamente para esta página aqui, logo, podemos tratar e manipular as informações de inserção de produto diretamente nesta página (nas tags php no topo do arquivo) -->
+        <form method="post">
 
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="nome" placeholder="Digite o nome do produto" required>

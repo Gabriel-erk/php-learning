@@ -11,10 +11,6 @@ use Src\Infrastructure\Repository\ProdutoPdoRepository;
 $pdo = ConnectionCreator::CreateConnection();
 $produtoPdoRepository = new ProdutoPdoRepository($pdo);
 
-//var_dump($_POST);
-
-//exit();
-
 $produto = [
     'tipo' => $_POST['tipo'],
     'nome' => $_POST['nome'],
