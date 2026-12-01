@@ -1,3 +1,30 @@
+<?php
+require_once 'src/Domain/Model/Produto.php';
+require_once 'src/Domain/Repository/ProdutoRepository.php';
+require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
+require_once 'src/Infrastructure/Repository/ProdutoPdoRepository.php';
+
+use Src\Infrastructure\Persistence\ConnectionCreator;
+use Src\Infrastructure\Repository\ProdutoPdoRepository;
+
+$pdo = ConnectionCreator::CreateConnection();
+$produtoPdoRepository = new ProdutoPdoRepository($pdo);
+$produto = $produtoPdoRepository->findById($_GET['id']);
+
+if (isset($_POST['editar'])) {
+    $produto->setTipo($_POST['tipo']);
+    $produto->setNome($_POST['nome']);
+    $produto->setDescricao($_POST['descricao']);
+    $produto->setImagem($_POST['imagem']);
+    $produto->setPreco($_POST['preco']);
+
+    $produtoPdoRepository->update($produto);
+    header('Location: admin.php');
+
+}
+
+?>
+
 <!doctype html>
 <html lang="pt-br">
 <head>
@@ -17,29 +44,38 @@
         <img src="img/logo-serenatto-horizontal.png" class="logo-admin" alt="logo-serenatto">
         <h1>Editar Produto</h1>
         <img class="ornaments" src="img/ornaments-coffee.png" alt="ornaments">
+        <p><?= $errorMessage ?></p>
     </section>
     <section class="container-form">
-        <form action="#">
+        <form method="post">
 
             <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" placeholder="Digite o nome do produto" required>
+            <input type="text" id="nome" name="nome" value="<?= $produto->getNome() ?>" required>
 
             <div class="container-radio">
                 <div>
                     <label for="cafe">Café</label>
-                    <input type="radio" id="cafe" name="tipo" value="Café" checked>
+                    <?php if ($produto->getTipo() == 'Café'): ?>
+                        <input type="radio" id="cafe" name="tipo" value="Café" checked>
+                    <?php else: ?>
+                        <input type="radio" id="cafe" name="tipo" value="Café">
+                    <?php endif; ?>
                 </div>
                 <div>
                     <label for="almoco">Almoço</label>
-                    <input type="radio" id="almoco" name="tipo" value="Almoço">
+                    <?php if ($produto->getTipo() == 'Almoço'): ?>
+                        <input type="radio" id="almoco" name="tipo" value="Almoço" checked>
+                    <?php else: ?>
+                        <input type="radio" id="almoco" name="tipo" value="Almoço">
+                    <?php endif; ?>
                 </div>
             </div>
 
             <label for="descricao">Descrição</label>
-            <input type="text" id="descricao" name="descricao" placeholder="Digite uma descrição" required>
+            <input type="text" id="descricao" name="descricao" value="<?= $produto->getDescricao() ?>" required>
 
             <label for="preco">Preço</label>
-            <input type="text" id="preco" name="preco" placeholder="Digite uma descrição" required>
+            <input type="text" id="preco" name="preco" value="<?php $produto->getPrecoFormatado() ?>" required>
 
             <label for="imagem">Envie uma imagem do produto</label>
             <input type="file" name="imagem" accept="image/*" id="imagem" placeholder="Envie uma imagem">

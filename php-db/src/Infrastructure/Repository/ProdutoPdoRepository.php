@@ -91,12 +91,6 @@ class ProdutoPdoRepository implements ProdutoRepository
 
     public function update(Produto $produto): bool
     {
-        $produto = $this->findById($produto->getId());
-
-        if (is_null($produto)) {
-            return false;
-        }
-
         $stmt = $this->pdo->prepare('UPDATE produtos SET tipo = :tipo, nome = :nome, descricao = :descricao, imagem = :imagem, preco = :preco WHERE id = :id');
 
         return $stmt->execute([
