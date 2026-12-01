@@ -44,7 +44,6 @@ if (isset($_POST['editar'])) {
         <img src="img/logo-serenatto-horizontal.png" class="logo-admin" alt="logo-serenatto">
         <h1>Editar Produto</h1>
         <img class="ornaments" src="img/ornaments-coffee.png" alt="ornaments">
-        <p><?= $errorMessage ?></p>
     </section>
     <section class="container-form">
         <form method="post">
@@ -55,19 +54,13 @@ if (isset($_POST['editar'])) {
             <div class="container-radio">
                 <div>
                     <label for="cafe">Café</label>
-                    <?php if ($produto->getTipo() == 'Café'): ?>
-                        <input type="radio" id="cafe" name="tipo" value="Café" checked>
-                    <?php else: ?>
-                        <input type="radio" id="cafe" name="tipo" value="Café">
-                    <?php endif; ?>
+                    <input type="radio" id="cafe" name="tipo"
+                           value="Café" <?= $produto->getTipo() == 'Café' ? "checked" : '' ?>>
                 </div>
                 <div>
                     <label for="almoco">Almoço</label>
-                    <?php if ($produto->getTipo() == 'Almoço'): ?>
-                        <input type="radio" id="almoco" name="tipo" value="Almoço" checked>
-                    <?php else: ?>
-                        <input type="radio" id="almoco" name="tipo" value="Almoço">
-                    <?php endif; ?>
+                    <input type="radio" id="almoco" name="tipo"
+                           value="Almoço" <?= $produto->getTipo() == 'Almoço' ? "checked" : '' ?>
                 </div>
             </div>
 
