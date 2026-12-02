@@ -64,10 +64,11 @@ if (isset($_POST['editar'])) {
                     <input type="radio" id="cafe" name="tipo"
                            value="Café" <?= $produto->getTipo() == 'Café' ? "checked" : '' ?>>
                 </div>
+
                 <div>
                     <label for="almoco">Almoço</label>
                     <input type="radio" id="almoco" name="tipo"
-                           value="Almoço" <?= $produto->getTipo() == 'Almoço' ? "checked" : '' ?>
+                           value="Almoço" <?= $produto->getTipo() == 'Almoço' ? "checked" : '' ?>>
                 </div>
             </div>
 
