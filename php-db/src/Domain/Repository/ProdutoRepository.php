@@ -14,7 +14,7 @@ interface ProdutoRepository
 
     public function findById(int $id): ?Produto;
 
-    public function save(array $produto): bool;
+    public function save(Produto $produto): bool;
 
     public function update(Produto $produto): bool;
 

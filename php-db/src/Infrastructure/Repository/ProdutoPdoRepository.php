@@ -75,32 +75,47 @@ class ProdutoPdoRepository implements ProdutoRepository
         );
     }
 
-    public function save(array $produto): bool
+    public function save(Produto $produto): bool
     {
-        $sql = 'INSERT INTO produtos (tipo, nome, descricao, imagem, preco)
+        if ($this->insert($produto)) {
+            $produto->setId($this->pdo->lastInsertId());
+            return true;
+        }
+        return false;
+    }
+
+    private function insert(Produto $produto): bool
+    {
+        if (is_null($produto->getId())) {
+            $sql = 'INSERT INTO produtos (tipo, nome, descricao, imagem, preco)
                 VALUES(:tipo, :nome, :descricao, :imagem, :preco)';
-        $stmt = $this->pdo->prepare($sql);
-        return $stmt->execute([
-            ':tipo' => $produto['tipo'],
-            ':nome' => $produto['nome'],
-            ':descricao' => $produto['descricao'],
-            ':imagem' => $produto['imagem'],
-            ':preco' => $produto['preco']
-        ]);
+            $stmt = $this->pdo->prepare($sql);
+            return $stmt->execute([
+                ':tipo' => $produto->getTipo(),
+                ':nome' => $produto->getNome(),
+                ':descricao' => $produto->getDescricao(),
+                ':imagem' => $produto->getImagem(),
+                ':preco' => $produto->getPreco()
+            ]);
+        }
+        return $this->update($produto);
     }
 
     public function update(Produto $produto): bool
     {
-        $stmt = $this->pdo->prepare('UPDATE produtos SET tipo = :tipo, nome = :nome, descricao = :descricao, imagem = :imagem, preco = :preco WHERE id = :id');
+        if (!is_null($produto->getId())) {
+            $stmt = $this->pdo->prepare('UPDATE produtos SET tipo = :tipo, nome = :nome, descricao = :descricao, imagem = :imagem, preco = :preco WHERE id = :id');
 
-        return $stmt->execute([
-            ':tipo' => $produto->getTipo(),
-            ':nome' => $produto->getNome(),
-            ':descricao' => $produto->getDescricao(),
-            ':imagem' => $produto->getImagem(),
-            ':preco' => $produto->getPreco(),
-            ':id' => $produto->getId()
-        ]);
+            return $stmt->execute([
+                ':tipo' => $produto->getTipo(),
+                ':nome' => $produto->getNome(),
+                ':descricao' => $produto->getDescricao(),
+                ':imagem' => $produto->getImagem(),
+                ':preco' => $produto->getPreco(),
+                ':id' => $produto->getId()
+            ]);
+        }
+        return $this->save($produto);
     }
 
     public function delete(Produto $produto): bool

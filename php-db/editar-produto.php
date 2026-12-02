@@ -12,15 +12,21 @@ $produtoPdoRepository = new ProdutoPdoRepository($pdo);
 $produto = $produtoPdoRepository->findById($_GET['id']);
 
 if (isset($_POST['editar'])) {
+    if (isset($_FILES['imagem'])) {
+        $imgProduto = uniqid() . $_FILES['imagem']['name'];
+        move_uploaded_file($_FILES['imagem']['tmp_name'], 'img/' . $imgProduto);
+    } else {
+        // se nenhuma imagem nova foi enviada, mantenho a imagem antiga
+        $imgProduto = $produto->getImagem();
+    }
     $produto->setTipo($_POST['tipo']);
     $produto->setNome($_POST['nome']);
     $produto->setDescricao($_POST['descricao']);
-    $produto->setImagem($_POST['imagem']);
+    $produto->setImagem($imgProduto);
     $produto->setPreco($_POST['preco']);
 
     $produtoPdoRepository->update($produto);
     header('Location: admin.php');
-
 }
 
 ?>
@@ -46,7 +52,8 @@ if (isset($_POST['editar'])) {
         <img class="ornaments" src="img/ornaments-coffee.png" alt="ornaments">
     </section>
     <section class="container-form">
-        <form method="post">
+        <!-- utilizar o atributo enctype + multipart/form-data vai auxiliar o formulário a entender que ele também vai lidar com dados como imagens, vai entender que não lidará só com números e textos-->
+        <form method="post" enctype="multipart/form-data">
 
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="nome" value="<?= $produto->getNome() ?>" required>

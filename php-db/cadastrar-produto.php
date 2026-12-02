@@ -5,6 +5,7 @@ require_once 'src/Domain/Repository/ProdutoRepository.php';
 require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
 require_once 'src/Infrastructure/Repository/ProdutoPdoRepository.php';
 
+use Src\Domain\Model\Produto;
 use Src\Infrastructure\Persistence\ConnectionCreator;
 use Src\Infrastructure\Repository\ProdutoPdoRepository;
 
@@ -13,14 +14,26 @@ $produtoPdoRepository = new ProdutoPdoRepository($pdo);
 
 // para evitar um cenário onde tentamos inserir um registo no banco sem possuir as informações dele (pois, se estivermos entrando pela primeira vez, na página, que tipo de requisição teremos enviado? logo, para tentar evitar criar um array com informações vazias, verificamos através do método isset() se a váriavel SUPERGLOBAL existe e possui a chave 'cadastro' nela, chave essa, que pertence ao input do type 'submit', nosso famoso botão de enviar informações da requisição, logo, toda vez que clicarmos nele, a requisição for enviada para está página novamente, verificamos se a chave/nameDoInputButton existe no if abaixo, caso sim, criamos o array com as informaçõs do produto e depois inserimos no banco)
 if (isset($_POST['cadastro'])) {
+    if (isset($_FILES['imagem'])) {
+        // para evitar que tenhamos várias imagens com o mesmo nome, utilizaremos o método uniqid() que o php nos fornece para gerar um conjunto de string ÚNICO (ex: 123412dsadlf) e concatenamos com o nome da imagem (ficando: 12908dhflafcafe.png), assim, toda imagem terá um nome único
+        $imgProduto = uniqid() . $_FILES['imagem']['name'];
+        // $_FILES == superglobal do php responsável por armazenar arquivos, como as imagens são arquivos, a acessariamos aqui (em outra página) através dela
+        // para cada arquivo dentro da superglobal, temos uma chave (aqui, a chave que representa o arquivo da imagem enviada pelo usuário é: 'imagem' (pois é o name do input que obtivemos o arquivo) e dentro de cada chave equivalente a um arquivo, temos outro array associativo com outras informações do arquivo em questão, porém o que nos interessa aqui, é o CAMINHO completo daquele arquivo no nosso sistema, é o caminho dele no sistema que salvaremos no banco de dados (pois salvar muitas imagens no banco não é uma boa prática e pode sobrecarregá-lo, geralmente os arquivo em si, ficam numa nuvem) e caso seja necessário buscar a imagem, será pego o caminho da mesma no banco que aponta para onde ela está no sistema
+        // tmp_name é uma das chaves que a superglobal $_FILES nos retorna, e, toda a vez que um arquivo é enviado via formulário, o php guarda a imagem enviada em um 'local temporário', onde a chave tmp_name possui este caminho como valor (o valor de tmp_name é o lugar temporário onde a imagem enviada pelo formulário está
+        // aqui, o método move_uploaded_file nos permite mudar a localização/caminho daquela imagem enviada via formulário para outro diretório, o primeiro parâmetro é o caminho da onde queremos tirar aquele arquivo e o segundo, para ONDE queremos envia-lo
+        move_uploaded_file($_FILES['imagem']['tmp_name'], 'img/' . $imgProduto);
+    } else {
+        $imgProduto = 'logo-serenatto.png';
+    }
 
-    $produto = [
-            'tipo' => $_POST['tipo'],
-            'nome' => $_POST['nome'],
-            'descricao' => $_POST['descricao'],
-            'imagem' => $_POST['imagem'],
-            'preco' => $_POST['preco']
-    ];
+    $produto = new Produto(
+            null,
+            $_POST['tipo'],
+            $_POST['nome'],
+            $_POST['descricao'],
+            $imgProduto,
+            $_POST['preco']
+    );
 
     $produtoPdoRepository->save($produto);
     // ao entrar neste if e chegar até a linha abaixo, ele redirecionará o usuário para a página de admin.php
@@ -52,7 +65,7 @@ if (isset($_POST['cadastro'])) {
     </section>
     <section class="container-form">
         <!-- não é necessário um action aqui, pois ao clicarmos em enviar (que enviará uma requisição contendo todas as informações do formulário abaixo), a requisição, sem um action será enviada diretamente para esta página aqui, logo, podemos tratar e manipular as informações de inserção de produto diretamente nesta página (nas tags php no topo do arquivo) -->
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
 
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="nome" placeholder="Digite o nome do produto" required>
