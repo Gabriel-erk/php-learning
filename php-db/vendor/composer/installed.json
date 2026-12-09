@@ -39,7 +39,6 @@
                 "ext-zlib": "Needed for pdf stream compression"
             },
             "time": "2026-07-20T12:29:38+00:00",
-            "published-time": "2026-07-20T12:35:08+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -91,7 +90,6 @@
                 "phpunit/phpunit": "^7.5 || ^8 || ^9 || ^10 || ^11 || ^12"
             },
             "time": "2026-01-20T14:10:26+00:00",
-            "published-time": "2026-01-20T14:14:50+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -141,7 +139,6 @@
                 "phpunit/phpunit": "^7.5 || ^8 || ^9 || ^10 || ^11"
             },
             "time": "2026-01-02T16:01:13+00:00",
-            "published-time": "2026-01-02T16:02:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -191,7 +188,6 @@
                 "phpunit/phpunit": "^6 || ^7 || ^8 || ^9 || ^10"
             },
             "time": "2026-10-25T08:57:58+00:00",
-            "published-time": "2026-10-25T08:58:48+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -274,7 +270,6 @@
                 "ext-mbstring": "for parsing UTF-8 CSS"
             },
             "time": "2026-09-20T15:02:00+00:00",
-            "published-time": "2026-09-20T15:20:25+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {

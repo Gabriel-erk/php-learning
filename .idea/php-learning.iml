@@ -5,22 +5,27 @@
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
+      <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/exercios-criando-aplicacao-mvc/crud-series/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/exercios-criando-aplicacao-mvc/crud-series/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/exercios-criando-aplicacao-mvc/crud-series/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
+      <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/exercios-criando-aplicacao-mvc/crud-series/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/exercios-criando-aplicacao-mvc/crud-series/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/formularios-sessoes-relacionamentos/controle-series/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/formularios-sessoes-relacionamentos/controle-series/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/formularios-sessoes-relacionamentos/controle-series/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
+      <sourceFolder url="file://$MODULE_DIR$/laravel-basics/formularios-sessoes-relacionamentos/controle-series/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/formularios-sessoes-relacionamentos/controle-series/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica01-formularios-sessoes-relacionamentos/pratica/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica01-formularios-sessoes-relacionamentos/pratica/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica01-formularios-sessoes-relacionamentos/pratica/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
+      <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica01-formularios-sessoes-relacionamentos/pratica/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica01-formularios-sessoes-relacionamentos/pratica/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
+      <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/php-pdo/src" isTestSource="false" packagePrefix="Alura\Pdo\" />
       <excludeFolder url="file://$MODULE_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/composer" />
@@ -39,6 +44,12 @@
       <excludeFolder url="file://$MODULE_DIR$/php-pdo/vendor/composer" />
       <excludeFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/storage/app" />
       <excludeFolder url="file://$MODULE_DIR$/laravel-basics/criando-aplicacao-mvc/controle-series/storage/framework" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/composer" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/dompdf/dompdf" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/dompdf/php-font-lib" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/dompdf/php-svg-lib" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/masterminds/html5" />
+      <excludeFolder url="file://$MODULE_DIR$/php-db/vendor/sabberworm/php-css-parser" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

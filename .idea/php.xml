@@ -26,6 +26,12 @@
       <path value="$PROJECT_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/symfony/polyfill-ctype" />
       <path value="$PROJECT_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/symfony/polyfill-mbstring" />
       <path value="$PROJECT_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/symfony/dom-crawler" />
+      <path value="$PROJECT_DIR$/php-db/vendor/composer" />
+      <path value="$PROJECT_DIR$/php-db/vendor/sabberworm/php-css-parser" />
+      <path value="$PROJECT_DIR$/php-db/vendor/dompdf/php-svg-lib" />
+      <path value="$PROJECT_DIR$/php-db/vendor/dompdf/dompdf" />
+      <path value="$PROJECT_DIR$/php-db/vendor/dompdf/php-font-lib" />
+      <path value="$PROJECT_DIR$/php-db/vendor/masterminds/html5" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.3">
