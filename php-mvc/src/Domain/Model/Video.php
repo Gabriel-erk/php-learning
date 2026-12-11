@@ -5,7 +5,6 @@ namespace AluraPlay\Src\Domain\Model;
 class Video
 {
     private ?int $id;
-
     private string $title;
     private string $url;
 

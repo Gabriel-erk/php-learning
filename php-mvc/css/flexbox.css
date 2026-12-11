@@ -47,7 +47,7 @@
     justify-content: space-around;
 }
 
-.descricao-video .acoes-video a {
+.descricao-video .acoes-video a .acoes-video button {
     text-decoration: underline;
 }
 
