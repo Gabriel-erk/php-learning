@@ -13,8 +13,8 @@ $videoPdoRepository = new VideoPdoRepository($conn);
 if (filter_var($_POST['userId'], FILTER_VALIDATE_INT)) {
     $video = $videoPdoRepository->findById($_POST['userId']);
     if (!is_null($video) && $videoPdoRepository->delete($video)) {
-        header('location: index.php?sucesso=1');
+        header('location: /?sucesso=1');
     } else {
-        header('location: index.php?sucesso=0');
+        header('location: /?sucesso=0');
     }
 }
