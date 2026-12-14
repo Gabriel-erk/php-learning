@@ -62,10 +62,16 @@ class VideoPdoRepository implements VideoRepository
     public function update(Video $video): bool
     {
         if (!is_null($video->getId())) {
+            $url = filter_var($video->getUrl(), FILTER_SANITIZE_URL);
+            $title = filter_var($video->getTitle());
+            if ($url === false || $title === false) {
+                return false;
+            }
+
             $sql = 'UPDATE videos SET title = :title, url = :url WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue(':title', $video->getTitle());
-            $stmt->bindValue(':url', $video->getUrl());
+            $stmt->bindValue(':title', $title);
+            $stmt->bindValue(':url', $url);
             $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
             return $stmt->execute();
         }

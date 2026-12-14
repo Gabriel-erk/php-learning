@@ -10,7 +10,6 @@ require_once 'src/Infrastructure/Repository/VideoPdoRepository.php';
 $conn = ConnectionCreator::CreateConnection();
 $videoPdoRepository = new VideoPdoRepository($conn);
 $videos = $videoPdoRepository->index();
-
 ?>
 
 <!DOCTYPE html>
@@ -31,7 +30,7 @@ $videos = $videoPdoRepository->index();
 <header>
 
     <nav class="cabecalho">
-        <a class="logo" href="./index.php"></a>
+        <a class="logo" href="/"></a>
 
         <div class="cabecalho__icones">
             <a href="pages/enviar-video.php" class="cabecalho__videos"></a>
@@ -41,27 +40,31 @@ $videos = $videoPdoRepository->index();
 
 </header>
 <main>
+    <div>
+        <?php if ($sucesso = 0): ?>
+            echo "Não foi possível efetuar a operação"
+        <?php endif; ?>
+    </div>
+
     <section>
         <ul class="videos__container" alt="videos alura">
             <?php foreach ($videos as $video): ?>
-                <?php if (str_starts_with($video->getUrl(), 'http')): ?>
-                    <li class="videos__item">
-                        <iframe width="100%" height="72%" src="<?= $video->getUrl(); ?>"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
-                        <div class="descricao-video">
-                            <img src="./img/logo.png" alt="logo canal alura">
-                            <h3><?= $video->getTitle() ?></h3>
-                            <div class="acoes-video">
-                                <a href="pages/enviar-video.php">Editar</a>
-                                <form action="" method="post">
-                                    <button type="submit" name="userId" value="<?= $video->getId() ?>">Excluir</button>
-                                </form>
-                            </div>
+                <li class="videos__item">
+                    <iframe width="100%" height="72%" src="<?= $video->getUrl(); ?>"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    <div class="descricao-video">
+                        <img src="./img/logo.png" alt="logo canal alura">
+                        <h3><?= $video->getTitle() ?></h3>
+                        <div class="acoes-video">
+                            <a href="pages/enviar-video.php?<?= $video->getId() ?>">Editar</a>
+                            <form action="pages/excluir-video.php" method="post">
+                                <button type="submit" name="userId" value="<?= $video->getId() ?>">Excluir</button>
+                            </form>
                         </div>
-                    </li>
-                <?php endif; ?>
+                    </div>
+                </li>
             <?php endforeach; ?>
         </ul>
     </section>

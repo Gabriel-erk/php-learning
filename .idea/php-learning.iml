@@ -33,6 +33,7 @@
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
       <sourceFolder url="file://$MODULE_DIR$/laravel-basics/laravel-playground/pratica02-formularios-sessoes-relacionamentos/pratica/tests" isTestSource="true" packagePrefix="Tests\" />
       <sourceFolder url="file://$MODULE_DIR$/php-pdo/src" isTestSource="false" packagePrefix="Alura\Pdo\" />
+      <sourceFolder url="file://$MODULE_DIR$/php-mvc" isTestSource="false" packagePrefix="AluraPlay" />
       <excludeFolder url="file://$MODULE_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/composer" />
       <excludeFolder url="file://$MODULE_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/guzzlehttp/guzzle" />
       <excludeFolder url="file://$MODULE_DIR$/composer/php-composer-dependencias-autoload-e-publicacao/buscador-cursos-alura/vendor/guzzlehttp/promises" />
