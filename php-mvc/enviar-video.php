@@ -29,56 +29,27 @@ if ($_POST['create']) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="pt-br">
+<?php require_once 'components/opening-html.php'; ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/app.css">
-    <title>AluraPlay</title>
-    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-</head>
+    <main class="container">
 
-<body>
+        <form class="container__formulario" method="post">
+            <h2 class="formulario__titulo">Envie um vídeo!</h2>
+            <div class="formulario__campo">
+                <label class="campo__etiqueta" for="url">Link embed</label>
+                <input name="url" class="campo__escrita" required
+                       placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
+            </div>
 
-<!-- Cabecalho -->
-<header>
+            <div class="formulario__campo">
+                <label class="campo__etiqueta" for="titulo">Titulo do vídeo</label>
+                <input name="title" class="campo__escrita" required placeholder="Neste campo, dê o nome do vídeo"
+                       id='titulo'/>
+            </div>
 
-    <nav class="cabecalho">
-        <a class="logo" href="/"></a>
+            <input class="formulario__botao" name="create" type="submit" value="Enviar"/>
+        </form>
 
-        <div class="cabecalho__icones">
-            <a href="enviar-video.php" class="cabecalho__videos"></a>
-            <a href="pages/login.html" class="cabecalho__sair">Sair</a>
-        </div>
-    </nav>
+    </main>
 
-</header>
-
-<main class="container">
-
-    <form class="container__formulario" method="post">
-        <h2 class="formulario__titulo">Envie um vídeo!</h2>
-        <div class="formulario__campo">
-            <label class="campo__etiqueta" for="url">Link embed</label>
-            <input name="url" class="campo__escrita" required
-                   placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
-        </div>
-
-        <div class="formulario__campo">
-            <label class="campo__etiqueta" for="titulo">Titulo do vídeo</label>
-            <input name="title" class="campo__escrita" required placeholder="Neste campo, dê o nome do vídeo"
-                   id='titulo'/>
-        </div>
-
-        <input class="formulario__botao" name="create" type="submit" value="Enviar"/>
-    </form>
-
-</main>
-
-</body>
-
-</html>
+<?php require_once 'components/closing-html.php'; ?>
