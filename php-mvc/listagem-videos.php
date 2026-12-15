@@ -31,7 +31,7 @@ $videos = $videoPdoRepository->index();
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen></iframe>
                         <div class="descricao-video">
-                            <img src="./img/logo.png" alt="logo canal alura">
+                            <img src="public/img/logo.png" alt="logo canal alura">
                             <h3><?= $video->getTitle() ?></h3>
                             <div class="acoes-video">
                                 <a href="enviar-video.php?<?= $video->getId() ?>">Editar</a>
