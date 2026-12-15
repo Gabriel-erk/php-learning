@@ -3,15 +3,15 @@
 use AluraPlay\Src\Infrastructure\Persistence\ConnectionCreator;
 use AluraPlay\Src\Infrastructure\Repository\VideoPdoRepository;
 
-require_once '../src/Infrastructure/Persistence/ConnectionCreator.php';
-require_once '../src/Domain/Repository/VideoRepository.php';
-require_once '../src/Infrastructure/Repository/VideoPdoRepository.php';
+require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
+require_once 'src/Domain/Repository/VideoRepository.php';
+require_once 'src/Infrastructure/Repository/VideoPdoRepository.php';
 
 $conn = ConnectionCreator::CreateConnection();
 $videoPdoRepository = new VideoPdoRepository($conn);
 
 // se existir um input com o id 'update' e a váriavel superglobal $_GET for um id inteiro (descobrimos isso através do método (filter_var) que filtra váriaveis com base em uma condição que impusermos (se o numéro passado no primeiro parâmetro do método é inteiro ou não 'FILTER_VALIDADE_INT')), entra no if para realizar a busca do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
-if ($_POST['update'] && filter_var($_GET['id'], FILTER_VALIDATE_INT)) {
+if ($_POST['update'] && filter_var($_GET['id'], FILTER_VALIDATE_INT) && $_GET['id'] !== null) {
     $video = $videoPdoRepository->findById($_GET['id']);
     $video->setTitle($_POST['title']);
     $video->setUrl($_POST['url']);

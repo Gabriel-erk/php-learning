@@ -4,9 +4,9 @@ use AluraPlay\Src\Domain\Model\Video;
 use AluraPlay\Src\Infrastructure\Persistence\ConnectionCreator;
 use AluraPlay\Src\Infrastructure\Repository\VideoPdoRepository;
 
-require_once '../src/Infrastructure/Persistence/ConnectionCreator.php';
-require_once '../src/Domain/Repository/VideoRepository.php';
-require_once '../src/Infrastructure/Repository/VideoPdoRepository.php';
+require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
+require_once 'src/Domain/Repository/VideoRepository.php';
+require_once 'src/Infrastructure/Repository/VideoPdoRepository.php';
 
 $conn = ConnectionCreator::CreateConnection();
 $videoPdoRepository = new VideoPdoRepository($conn);
