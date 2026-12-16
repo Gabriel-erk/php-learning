@@ -1,6 +1,6 @@
 <?php
 
-namespace AluraPlay\Src\Domain\Model;
+namespace Alura\Mvc\Domain\Model;
 
 class Video
 {

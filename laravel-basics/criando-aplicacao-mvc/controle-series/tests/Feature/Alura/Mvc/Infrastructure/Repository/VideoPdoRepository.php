@@ -1,9 +1,9 @@
 <?php
 
-namespace AluraPlay\Src\Infrastructure\Repository;
+namespace Alura\Mvc\Infrastructure\Repository;
 
-use AluraPlay\Src\Domain\Model\Video;
-use AluraPlay\Src\Domain\Repository\VideoRepository;
+use Alura\Mvc\Domain\Model\Video;
+use Alura\Mvc\Domain\Repository\VideoRepository;
 use PDO;
 use PdoStatement;
 

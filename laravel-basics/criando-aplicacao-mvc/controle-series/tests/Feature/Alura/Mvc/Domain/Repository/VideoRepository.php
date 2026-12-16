@@ -1,8 +1,8 @@
 <?php
 
-namespace AluraPlay\Src\Domain\Repository;
+namespace Alura\Mvc\Domain\Repository;
 
-use AluraPlay\Src\Domain\Model\Video;
+use Alura\Mvc\Domain\Model\Video;
 
 interface VideoRepository
 {

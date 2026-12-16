@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../vendor/autoload.php';
+
 // arquivo que estamos trabalhando agora é um front-controller, um 'controlador frontal, pois tudo passa por ele primeiro, o nosso autoload vai ser chamado APENAS neste arquivo e todo arquivo chamadao a partir daqui, conseguirá usufruir do autoloader, toda vez que entrarmos na página ou pedirmos para acessar uma 'rota' (/enviar-video, /editar-video, /excluir-video...acessar essas 'rotas', chamo de rotas pois elas não possuem extensão, cairá na página index e o php fará o redirecionamento correto para a página desejada)
 
 // por padrão, o comportamento de um servidor embutido do php, sempre que tentarmos acessar alguma url, que não possua uma extensão (.php, .css, .html...) ele irá redirecionar para o arquivo index.php/index.html, SEMPRE, logo, sempre que uma 'rota' não existir, cairá aqui, claro, se for um arquivo com extensão, ele vai tentar procurar e talvez não ache e por isso, não caia na index.php
