@@ -2,6 +2,8 @@
 
 namespace Alura\Mvc\Domain\Model;
 
+use InvalidArgumentException;
+
 class Video
 {
     private ?int $id;
@@ -12,7 +14,7 @@ class Video
     {
         $this->id = $id;
         $this->title = $title;
-        $this->url = $url;
+        $this->setUrl($url);
     }
 
     public function getId(): ?int
@@ -42,8 +44,14 @@ class Video
         return $this->url;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setUrl(string $url): void
     {
+        if (filter_var($url, FILTER_VALIDATE_URL) === false) {
+            throw new InvalidArgumentException();
+        }
         $this->url = $url;
     }
 
