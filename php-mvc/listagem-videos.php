@@ -13,7 +13,13 @@ $videos = $videoPdoRepository->index();
 
     <main>
         <div>
-            <?php if ($sucesso = 0): ?>
+            <?php if ($sucesso == 0): ?>
+                echo "Não foi possível efetuar a operação"
+            <?php endif; ?>
+        </div>
+
+        <div>
+            <?php if ($erro == 1): ?>
                 echo "Não foi possível efetuar a operação"
             <?php endif; ?>
         </div>

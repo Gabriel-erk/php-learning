@@ -6,9 +6,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../public/css/app.css">
+    <link rel="stylesheet" href="../css/app.css">
     <title>AluraPlay</title>
-    <link rel="shortcut icon" href="../public/img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon">
 </head>
 
 <body>
@@ -19,8 +19,8 @@
         <a class="logo" href="/"></a>
 
         <div class="cabecalho__icones">
-            <a href="../enviar-video.php" class="cabecalho__videos"></a>
-            <a href="../pages/login.html" class="cabecalho__sair">Sair</a>
+            <a href="../../enviar-video.php" class="cabecalho__videos"></a>
+            <a href="../../pages/login.html" class="cabecalho__sair">Sair</a>
         </div>
     </nav>
 

@@ -15,13 +15,19 @@ if ($_POST['create']) {
             $_POST['url'],
     );
 
-    if ($videoPdoRepository->insert($video)) {
-        header('location: /?sucesso=1');
+    try {
+        if ($videoPdoRepository->insert($video)) {
+            header('location: /?sucesso=1');
+            exit();
+        }
+        header('location: /?sucesso=0');
         exit();
+    } catch (PDOException $e) {
+        var_dump($e->getMessage());
+        exit();
+        $message = $e->getMessage();
+        header("location: /?erro=$message");
     }
-} else {
-    header('location: /?sucesso=0');
-    exit();
 }
 ?>
 
