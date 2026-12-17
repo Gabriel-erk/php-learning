@@ -1,6 +1,6 @@
 <?php
 
-namespace Alura\Mvc\Infrastructure\Persistence;
+namespace AluraPlay\Mvc\Infrastructure\Persistence;
 
 use PDO;
 

@@ -1,7 +1,7 @@
 <?php
 
-use Alura\Mvc\Infrastructure\Persistence\ConnectionCreator;
-use Alura\Mvc\Infrastructure\Repository\VideoPdoRepository;
+use AluraPlay\Mvc\Infrastructure\Persistence\ConnectionCreator;
+use AluraPlay\Mvc\Infrastructure\Repository\VideoPdoRepository;
 
 require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
 require_once 'src/Domain/Repository/VideoRepository.php';

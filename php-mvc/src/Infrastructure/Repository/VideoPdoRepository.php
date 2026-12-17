@@ -1,9 +1,9 @@
 <?php
 
-namespace Alura\Mvc\Infrastructure\Repository;
+namespace AluraPlay\Mvc\Infrastructure\Repository;
 
-use Alura\Mvc\Domain\Model\Video;
-use Alura\Mvc\Domain\Repository\VideoRepository;
+use AluraPlay\Mvc\Domain\Model\Video;
+use AluraPlay\Mvc\Domain\Repository\VideoRepository;
 use PDO;
 use PDOException;
 use PdoStatement;
@@ -17,14 +17,14 @@ class VideoPdoRepository implements VideoRepository
         $this->connection = $connection;
     }
 
-    public function index(): array|string
+    public function index(): array|PdoException
     {
         $sql = 'SELECT * FROM videos';
         try {
             $stmt = $this->connection->query($sql);
             return $this->hydrateVideos($stmt);
         } catch (PDOException $e) {
-            return $e->getMessage();
+            throw new PDOException($e->getMessage());
         }
     }
 
@@ -38,7 +38,7 @@ class VideoPdoRepository implements VideoRepository
         return $videos;
     }
 
-    public function insert(Video $video): bool|string
+    public function insert(Video $video): bool|PdoException
     {
         $sql = 'INSERT INTO videos(title, url) VALUES(:title, :url)';
         $stmt = $this->connection->prepare($sql);
@@ -51,35 +51,40 @@ class VideoPdoRepository implements VideoRepository
             }
             return false;
         } catch (PDOException $e) {
-            return $e->getMessage();
+            throw new PDOException($e->getMessage());
         }
     }
 
-    public function update(Video $video): bool
+    public function update(Video $video): bool|PdoException
     {
         if (!is_null($video->getId())) {
-            $url = filter_var($video->getUrl(), FILTER_SANITIZE_URL);
-            $title = filter_var($video->getTitle());
-            if ($url === false || $title === false) {
+            try {
+                $sql = 'UPDATE videos SET title = :title, url = :url WHERE id = :id';
+                $stmt = $this->connection->prepare($sql);
+                $stmt->bindValue(':title', $video->getTitle());
+                $stmt->bindValue(':url', $video->getUrl());
+                $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
+                if ($stmt->execute()) {
+                    return true;
+                }
                 return false;
+            } catch (PDOException $e) {
+                throw new PDOException($e->getMessage());
             }
-
-            $sql = 'UPDATE videos SET title = :title, url = :url WHERE id = :id';
-            $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue(':title', $title);
-            $stmt->bindValue(':url', $url);
-            $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
-            return $stmt->execute();
         }
         return $this->insert($video);
     }
 
-    public function delete(Video $video): bool
+    public function delete(Video $video): bool|PdoException
     {
-        $sql = 'DELETE FROM videos WHERE id = :id';
-        $stmt = $this->connection->prepare($sql);
-        $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
-        return $stmt->execute();
+        try {
+            $sql = 'DELETE FROM videos WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            throw new PDOException($e->getMessage());
+        }
     }
 
     public function findById(Video $video): ?Video

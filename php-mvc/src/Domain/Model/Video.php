@@ -1,6 +1,6 @@
 <?php
 
-namespace Alura\Mvc\Domain\Model;
+namespace AluraPlay\Mvc\Domain\Model;
 
 use InvalidArgumentException;
 
