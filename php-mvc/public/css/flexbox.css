@@ -51,6 +51,14 @@
     text-decoration: underline;
 }
 
+.acoes-video a, button {
+    background-color: #154580;
+    color: white;
+    margin-top: .5rem;
+    padding: .5rem 1rem;
+    border-radius: 10px;
+}
+
 .descricao-video img {
     width: 2em;
     height: 2em;
