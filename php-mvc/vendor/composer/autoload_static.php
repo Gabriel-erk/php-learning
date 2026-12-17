@@ -9,12 +9,12 @@ class ComposerStaticInitff3d62f1f342413838fdd722e70c315b
     public static $prefixLengthsPsr4 = array (
         'A' =>
         array (
-            'Alura\\Mvc\\' => 10,
+            'AluraPlay\\Mvc\\' => 14,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Alura\\Mvc\\' =>
+        'AluraPlay\\Mvc\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),

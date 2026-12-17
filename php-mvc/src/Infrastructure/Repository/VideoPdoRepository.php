@@ -28,6 +28,9 @@ class VideoPdoRepository implements VideoRepository
         }
     }
 
+    /**
+     * @return Video[]
+     */
     private function hydrateVideos(PDOStatement $stmt): array
     {
         $videosData = $stmt->fetchAll();
