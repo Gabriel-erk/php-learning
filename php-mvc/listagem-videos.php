@@ -24,8 +24,8 @@ $videos = $videoPdoRepository->index();
                             <img src="img/logo.png" alt="logo canal alura">
                             <h3><?= $video->getTitle() ?></h3>
                             <div class="acoes-video">
-                                <a href="enviar-video.php?<?= $video->getId() ?>">Editar</a>
-                                <form action="excluir-video.php" method="post">
+                                <a href="/editar-video?<?=$video->getId()?>">Editar</a>
+                                <form action="/excluir-video" method="post">
                                     <button type="submit" name="userId" value="<?= $video->getId() ?>">Excluir</button>
                                 </form>
                             </div>

@@ -25,8 +25,6 @@ if ($_POST['create']) {
     } catch (PDOException $e) {
         var_dump($e->getMessage());
         exit();
-        $message = $e->getMessage();
-        header("location: /?erro=$message");
     }
 }
 ?>

@@ -10,18 +10,27 @@ require_once 'src/Infrastructure/Repository/VideoPdoRepository.php';
 $conn = ConnectionCreator::CreateConnection();
 $videoPdoRepository = new VideoPdoRepository($conn);
 
+if ($_GET['id'] === null) {
+    header("Location: /?sucesso=0");
+    exit();
+}
+
+$video = $videoPdoRepository->findById($_GET['id']);
 // se existir um input com o id 'update', entra no if para realizar a busca do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
-if ($_POST['update'] && $_GET['id'] !== null) {
-    $video = $videoPdoRepository->findById($_GET['id']);
+if ($_POST['update']) {
     $video->setTitle($_POST['title']);
     $video->setUrl($_POST['url']);
-    if ($videoPdoRepository->update($video)) {
-        header('location: /?sucesso=1');
+    try {
+        if ($videoPdoRepository->update($video)) {
+            header('location: /?sucesso=1');
+            exit();
+        }
+        header('location: /?sucesso=0');
+        exit();
+    } catch (Exception $e) {
+        var_dump($e->getMessage());
         exit();
     }
-} else {
-    header('location: /?sucesso=0');
-    exit();
 }
 ?>
 <?php require_once 'components/opening-html.php'; ?>
