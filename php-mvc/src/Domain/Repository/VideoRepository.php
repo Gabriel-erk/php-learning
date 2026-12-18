@@ -11,5 +11,5 @@ interface VideoRepository
     public function insert(Video $video): bool|PdoException;
     public function update(Video $video): bool|PdoException;
     public function delete(Video $video): bool|PdoException;
-    public function findById(Video $video): ?Video;
+    public function findById(int $id): ?Video;
 }

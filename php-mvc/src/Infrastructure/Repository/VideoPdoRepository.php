@@ -90,11 +90,11 @@ class VideoPdoRepository implements VideoRepository
         }
     }
 
-    public function findById(Video $video): ?Video
+    public function findById(int $id): ?Video
     {
         $sql = 'SELECT * FROM videos WHERE id = :id';
         $stmt = $this->connection->prepare($sql);
-        $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
         $videoData = $stmt->fetch();
         if (is_null($videoData)) {

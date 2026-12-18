@@ -3,10 +3,6 @@
 use AluraPlay\Mvc\Infrastructure\Persistence\ConnectionCreator;
 use AluraPlay\Mvc\Infrastructure\Repository\VideoPdoRepository;
 
-require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
-require_once 'src/Domain/Repository/VideoRepository.php';
-require_once 'src/Infrastructure/Repository/VideoPdoRepository.php';
-
 $conn = ConnectionCreator::CreateConnection();
 $videoPdoRepository = new VideoPdoRepository($conn);
 
