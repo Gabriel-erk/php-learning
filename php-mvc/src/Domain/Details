@@ -1,0 +1,5 @@
+Camada de domínio (pasta atual) é a camada que guarda as regras de negócio do sistema, onde o um PO (product Owner) olharia
+para entender melhor o funcionamento do sistema e como ele está sendo coordenado pela equipe de desenvolvimento (VideoPdoRepository,
+ConnectionCreator)
+Com base em qual regra tal coisa foi feita, conceitos centrais do sistema (Video, VideoRepository são os principais
+conceitos deste sistema)

@@ -1,11 +1,8 @@
 <?php
 
-use AluraPlay\Mvc\Infrastructure\Persistence\ConnectionCreator;
-use AluraPlay\Mvc\Infrastructure\Repository\VideoPdoRepository;
+use AluraPlay\Mvc\Presentation\Controller\VideoController;
 
-$conn = ConnectionCreator::CreateConnection();
-$videoPdoRepository = new VideoPdoRepository($conn);
-$videos = $videoPdoRepository->index();
+$videoController = new VideoController();
 
 ?>
 

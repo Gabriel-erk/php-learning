@@ -1,0 +1,6 @@
+Camada responsável por lidar com informações que serão MOSTRADAS ao usuário/interação com o usuário,
+por tratar e cuidar de como as informações serão visualizadas pelo cliente final (quem usará o sistema no dia-dia)
+Uma das formas de lidar com essas informações é através de outra pasta presente aqui neste diretório: Controller
+Ele é responsável por receber e tratar requisições, coordenar as operações necessárias e determina qual resposta será
+apresentada ao usuário (por isso está na camada de apresentação: Presentation, traduzindo do inglês), ele não está presente
+na camada de infraestrutura pois não é responsável por implementar detalhes técnicos de persistência, conexão com banco de dados e etc.
