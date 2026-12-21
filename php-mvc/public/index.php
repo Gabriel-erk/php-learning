@@ -20,7 +20,7 @@ if (!array_key_exists("PATH_INFO", $_SERVER) || $_SERVER["PATH_INFO"] === "/") {
     // método responsável por carregar meu html (que exibirá a página inicial do sistema, listando todos os vídeos registrados) e a lógica por trás dele, pegando os dados de um repositório e devolvendo um html listando esses dados, ele, por ser um método de um controller, quando chega aqui, é este método que vai 'devolver' uma 'Response'/Resposta para a requisição feita ao nosso servidor php (que pode-se obeservar no IF, a 'Request'/Requisição aqui foi por um caminho na url ($_SERVER["PATH_INFO"] exatamente igual a /, onde, caso isso seja verdade ou a chave "PATH_INFO" não exista no array $_SERVER, nosso controller devolverá a mesma resposta/Response para o usuário == carregar o html dentro do método index listando todos os dados do banco)
     $videoController->index();
 } else if ($_SERVER["PATH_INFO"] === "/enviar-video") {
-    require_once __DIR__ . '/../enviar-video.php';
+    $videoController->store();
 } else if ($_SERVER["PATH_INFO"] === "/editar-video") {
     require_once __DIR__ . '/../editar-video.php';
 } else if ($_SERVER["PATH_INFO"] === "/excluir-video") {

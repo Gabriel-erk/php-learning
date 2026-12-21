@@ -9,12 +9,14 @@ class Video
     private ?int $id;
     private string $title;
     private string $url;
+    private string $channelLogo;
 
-    public function __construct(?int $id, string $title, string $url)
+    public function __construct(?int $id, string $title, string $url, string $channelLogo = '/img/logo.png')
     {
         $this->id = $id;
         $this->title = $title;
         $this->setUrl($url);
+        $this->channelLogo = $channelLogo;
     }
 
     public function getId(): ?int
@@ -53,6 +55,19 @@ class Video
             throw new InvalidArgumentException();
         }
         $this->url = $url;
+    }
+
+    public function getChannelLogo(): string
+    {
+        return $this->channelLogo;
+    }
+
+    public function setChannelLogo(string $channelLogo): void
+    {
+        if (filter_var($channelLogo, FILTER_VALIDATE_URL) === false) {
+            throw new InvalidArgumentException();
+        }
+        $this->channelLogo = $channelLogo;
     }
 
 }

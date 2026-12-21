@@ -36,17 +36,18 @@ class VideoPdoRepository implements VideoRepository
         $videosData = $stmt->fetchAll();
         $videos = [];
         foreach ($videosData as $videoData) {
-            $videos[] = new Video($videoData['id'], $videoData['title'], $videoData['url']);
+            $videos[] = new Video($videoData['id'], $videoData['title'], $videoData['url'], $videoData['channel_logo']);
         }
         return $videos;
     }
 
     public function insert(Video $video): bool|PdoException
     {
-        $sql = 'INSERT INTO videos(title, url) VALUES(:title, :url)';
+        $sql = 'INSERT INTO videos(title, url, channel_logo) VALUES(:title, :url, :channel_logo)';
         $stmt = $this->connection->prepare($sql);
         $stmt->bindValue(':title', $video->getTitle());
         $stmt->bindValue(':url', $video->getUrl());
+        $stmt->bindValue(':channel_logo', $video->getChannelLogo());
         try {
             if ($stmt->execute()) {
                 $video->setId($this->connection->lastInsertId());
@@ -62,10 +63,11 @@ class VideoPdoRepository implements VideoRepository
     {
         if (!is_null($video->getId())) {
             try {
-                $sql = 'UPDATE videos SET title = :title, url = :url WHERE id = :id';
+                $sql = 'UPDATE videos SET title = :title, url = :url, channel_logo = :channel_logo WHERE id = :id';
                 $stmt = $this->connection->prepare($sql);
                 $stmt->bindValue(':title', $video->getTitle());
                 $stmt->bindValue(':url', $video->getUrl());
+                $stmt->bindValue(':channel_logo', $video->getChannelLogo());
                 $stmt->bindValue(':id', $video->getId(), PDO::PARAM_INT);
                 if ($stmt->execute()) {
                     return true;
@@ -100,6 +102,6 @@ class VideoPdoRepository implements VideoRepository
         if (is_null($videoData)) {
             return null;
         }
-        return new Video($videoData['id'], $videoData['title'], $videoData['url']);
+        return new Video($videoData['id'], $videoData['title'], $videoData['url'], $videoData['channel_logo']);
     }
 }
