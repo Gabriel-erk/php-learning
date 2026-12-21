@@ -1,11 +1,3 @@
-<?php
-
-use AluraPlay\Mvc\Presentation\Controller\VideoController;
-
-$videoController = new VideoController();
-
-?>
-
 <?php require_once 'components/opening-html.php'; ?>
 
     <main>

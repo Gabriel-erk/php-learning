@@ -1,6 +1,12 @@
 <?php
 
+use AluraPlay\Mvc\Infrastructure\Persistence\ConnectionCreator;
+use AluraPlay\Mvc\Infrastructure\Repository\VideoPdoRepository;
+use AluraPlay\Mvc\Presentation\Controller\VideoController;
+
 require_once __DIR__ . '/../vendor/autoload.php';
+
+$videoController = new VideoController(new VideoPdoRepository(ConnectionCreator::CreateConnection()));
 
 // arquivo que estamos trabalhando agora é um front-controller, um 'controlador frontal, pois tudo passa por ele primeiro, o nosso autoload vai ser chamado APENAS neste arquivo e todo arquivo chamadao a partir daqui, conseguirá usufruir do autoloader, toda vez que entrarmos na página ou pedirmos para acessar uma 'rota' (/enviar-video, /editar-video, /excluir-video...acessar essas 'rotas', chamo de rotas pois elas não possuem extensão, cairá na página index e o php fará o redirecionamento correto para a página desejada)
 
@@ -11,8 +17,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 // abaixo é usado uma sequência padrão de ifs, onde, caso na url esteja /, mande para a página de listagem de videos, caso seja '/enviar-video, CARREGUE o arquivo de enviar-video.php, pois é exatamente isso que o require_once faz, ele CARREGA um arquivo inteiro na nossa página/arquivo atual, logo, 'aqui na index, teremos todo o contéudo da página carregada'
 // minha url pode não ter nenhum valor sendo passo para ela, pode ser que esteja vazio, sem um /, sem um '/enviar-video'... e consequentemente, a chave 'PATH_INFO' não vai existir, se ela não existe, como eu comparo se ela é igual a / e redireciono para a página de listagem-videos (nossa index. quando falamos do laravel)? por isso, verificamos se a chave PATH_INFO NÃO existe no array $_SERVER (como o método array_keys_exists e permitimos que entre no if se o mesmo retornar false por conta do efeito de negação '!'), assim mesmo a chave PATH_INFO não existindo OU seu valor sendo exatamente igual a /, carregará o arquivo de listagem-videos
 if (!array_key_exists("PATH_INFO", $_SERVER) || $_SERVER["PATH_INFO"] === "/") {
-    // não é uma boa prática trabalhar com diretórios relativos (diretórios que podem ser alterados), por isso, manipularemos um diretório ABSOLUTO (que nunca vai mudar), logo, usamos a constante __DIR__ que nos entrega o caminho (C:users/home/...) até o arquivo atual e depois CONCATENAMOS (com .) com o arquivo que queremos exibir caso entre no if (usamos /../, pois o arquivo buscado (listagem-videos, enviar-video....) estão na pasta ANTERIOR a atual (que estamos agora)
-    require_once __DIR__ . '/../listagem-videos.php';
+    // método responsável por carregar meu html (que exibirá a página inicial do sistema, listando todos os vídeos registrados) e a lógica por trás dele, pegando os dados de um repositório e devolvendo um html listando esses dados, ele, por ser um método de um controller, quando chega aqui, é este método que vai 'devolver' uma 'Response'/Resposta para a requisição feita ao nosso servidor php (que pode-se obeservar no IF, a 'Request'/Requisição aqui foi por um caminho na url ($_SERVER["PATH_INFO"] exatamente igual a /, onde, caso isso seja verdade ou a chave "PATH_INFO" não exista no array $_SERVER, nosso controller devolverá a mesma resposta/Response para o usuário == carregar o html dentro do método index listando todos os dados do banco)
+    $videoController->index();
 } else if ($_SERVER["PATH_INFO"] === "/enviar-video") {
     require_once __DIR__ . '/../enviar-video.php';
 } else if ($_SERVER["PATH_INFO"] === "/editar-video") {
