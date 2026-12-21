@@ -22,9 +22,9 @@ if (!array_key_exists("PATH_INFO", $_SERVER) || $_SERVER["PATH_INFO"] === "/") {
 } else if ($_SERVER["PATH_INFO"] === "/enviar-video") {
     $videoController->store();
 } else if ($_SERVER["PATH_INFO"] === "/editar-video") {
-    require_once __DIR__ . '/../editar-video.php';
+    $videoController->update();
 } else if ($_SERVER["PATH_INFO"] === "/excluir-video") {
-    require_once __DIR__ . '/../excluir-video.php';
+    $videoController->delete();
 } else {
     // caso caia aqui, significa que foi realizada uma tentativa de acesso a uma página que NÃO existe, logo, chamamos um método que passa o STATUS CODE: 404 ,
     // estamos enviando um cabeçalho (header) chamado de status code com o valor de 404 (poderiamos fazer isso com a função header(), como usamos para mandar um valor para o cabeçalho de Location, porém, a forma abreviada é o método abaixo:http_response_code(códigoQueDesejamosEnviarParaOcabecalhoStatusCode), onde navegador já irá realizar uma estilização para nós (aquela padrão de quando estamos sem internet ou uma página não é carregada para nós)
