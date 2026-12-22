@@ -60,7 +60,7 @@ class VideoController
     private function loadForm(string $action, ?Video $video): void
     {
         // método in_array para verificar se o valor da váriavel $action está dentro do array que passei no segundo parâmetro do metódo ( ['store', 'update'] ) e o terceiro parâmetro é se eu desejo comparação estrita ou não (comparação de tipo E valor
-        if (in_array($action, ['store', 'update'], true)) {
+        if (!in_array($action, ['store', 'update'], true)) {
             throw new InvalidArgumentException('Operação inválida.');
         }
 
@@ -96,8 +96,8 @@ class VideoController
                            placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
                            id='canalLogo'/>
                 </div>
-
-                <input class="formulario__botao" name="create" type="submit" value="Enviar"/>
+                <!-- nesse ponto, o valor de action é update ou create (se adequando a minha lógica dos métodos)-->
+                <input class="formulario__botao" name="<?= $action ?>>" type="submit" value="Enviar"/>
             </form>
 
         </main>
@@ -129,37 +129,7 @@ class VideoController
             }
         }
 
-        require_once __DIR__ . '/../../../components/opening-html.php'; ?>
-
-        <main class="container">
-
-            <form class="container__formulario" method="post">
-                <h2 class="formulario__titulo">Envie um vídeo!</h2>
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="url">Link embed:</label>
-                    <input name="url" class="campo__escrita" required
-                           placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="titulo">Titulo do vídeo:</label>
-                    <input name="title" class="campo__escrita" required placeholder="Neste campo, dê o nome do vídeo"
-                           id='titulo'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="canalLogo">Link da logo:</label>
-                    <input name="channel_logo" class="campo__escrita" required
-                           placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
-                           id='canalLogo'/>
-                </div>
-
-                <input class="formulario__botao" name="create" type="submit" value="Enviar"/>
-            </form>
-
-        </main>
-
-        <?php require_once __DIR__ . '/../../../components/closing-html.php';
+        $this->loadForm('store', null);
     }
 
     public function update(): void
