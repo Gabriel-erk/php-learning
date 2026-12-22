@@ -4,6 +4,7 @@ namespace AluraPlay\Mvc\Presentation\Controller;
 
 use AluraPlay\Mvc\Domain\Repository\VideoRepository;
 use AluraPlay\Mvc\Domain\Model\Video;
+use InvalidArgumentException;
 use JetBrains\PhpStorm\NoReturn;
 use PDOException;
 use Exception;
@@ -48,6 +49,59 @@ class VideoController
             </section>
         </main>
         <!-- é necessária essa abertura abaixo para carregar código PHP (e como se pode ver, não é necessário fechamento para a mesma) -->
+        <?php require_once __DIR__ . '/../../../components/closing-html.php';
+    }
+
+    /**
+     * @param string $action
+     * @param ?Video $video
+     * @return void
+     */
+    private function loadForm(string $action, ?Video $video): void
+    {
+        // método in_array para verificar se o valor da váriavel $action está dentro do array que passei no segundo parâmetro do metódo ( ['store', 'update'] ) e o terceiro parâmetro é se eu desejo comparação estrita ou não (comparação de tipo E valor
+        if (in_array($action, ['store', 'update'], true)) {
+            throw new InvalidArgumentException('Operação inválida.');
+        }
+
+        if ($action == 'update' && $video === null) {
+            throw new InvalidArgumentException('É necessário informar um vídeo.');
+        }
+
+        require_once __DIR__ . '/../../../components/opening-html.php'; ?>
+
+        <main class="container">
+
+            <form class="container__formulario" method="post">
+                <h2 class="formulario__titulo">Envie um vídeo!</h2>
+                <div class="formulario__campo">
+                    <label class="campo__etiqueta" for="url">Link embed:</label>
+                    <input name="url" class="campo__escrita" required
+                           value="<?= $action == 'update' ? $video->getUrl() : ''; ?>"
+                           placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
+                </div>
+
+                <div class="formulario__campo">
+                    <label class="campo__etiqueta" for="titulo">Titulo do vídeo:</label>
+                    <input name="title" class="campo__escrita" required
+                           value="<?= $action == 'update' ? $video->getTitle() : ''; ?>"
+                           placeholder="Neste campo, dê o nome do vídeo"
+                           id='titulo'/>
+                </div>
+
+                <div class="formulario__campo">
+                    <label class="campo__etiqueta" for="canalLogo">Link da logo:</label>
+                    <input name="channel_logo" class="campo__escrita" required
+                           value="<?= $action == 'update' ? $video->getChannelLogo() : ''; ?>"
+                           placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
+                           id='canalLogo'/>
+                </div>
+
+                <input class="formulario__botao" name="create" type="submit" value="Enviar"/>
+            </form>
+
+        </main>
+
         <?php require_once __DIR__ . '/../../../components/closing-html.php';
     }
 
