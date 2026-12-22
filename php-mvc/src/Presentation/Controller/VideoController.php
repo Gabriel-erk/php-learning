@@ -68,12 +68,14 @@ class VideoController
             throw new InvalidArgumentException('É necessário informar um vídeo.');
         }
 
+        $title = $action == 'store' ? 'Envie' : 'Edite';
+
         require_once __DIR__ . '/../../../components/opening-html.php'; ?>
 
         <main class="container">
 
             <form class="container__formulario" method="post">
-                <h2 class="formulario__titulo">Envie um vídeo!</h2>
+                <h2 class="formulario__titulo"><?= $title ?> um vídeo!</h2>
                 <div class="formulario__campo">
                     <label class="campo__etiqueta" for="url">Link embed:</label>
                     <input name="url" class="campo__escrita" required
@@ -96,8 +98,13 @@ class VideoController
                            placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
                            id='canalLogo'/>
                 </div>
+
+                <?php if ($action == 'update'): ?>
+                    <input type="hidden" name="id" value="<?= $video->getId() ?>">
+                <?php endif; ?>
+
                 <!-- nesse ponto, o valor de action é update ou create (se adequando a minha lógica dos métodos)-->
-                <input class="formulario__botao" name="<?= $action ?>>" type="submit" value="Enviar"/>
+                <input class="formulario__botao" name="<?= $action ?>" type="submit" value="Enviar"/>
             </form>
 
         </main>
@@ -140,8 +147,9 @@ class VideoController
         }
 
         $video = $this->videoRepository->findById($_GET['id']);
-        // se existir um input com o id 'update', entra no if para realizar a busca do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
+        // se existir um input com o name 'update', entra no if para realizar a busca do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
         if ($_POST['update']) {
+            var_dump($_POST);
             $video->setTitle($_POST['title']);
             $video->setUrl($_POST['url']);
             try {
@@ -157,42 +165,7 @@ class VideoController
             }
         }
 
-        require_once __DIR__ . '/../../../components/opening-html.php'; ?>
-
-        <main class="container">
-
-            <form class="container__formulario" action="" method="post">
-                <h2 class="formulario__titulo">Envie um vídeo!</h2>
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="url">Link embed:</label>
-                    <input name="url" class="campo__escrita" required value="<?= $video->getUrl(); ?>"
-                           placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="titulo">Titulo do vídeo:</label>
-                    <input name="title" class="campo__escrita" required value="<?= $video->getTitle() ?>"
-                           placeholder="Neste campo, dê o nome do vídeo"
-                           id='titulo'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="canalLogo">Link da logo:</label>
-                    <input name="channel_logo" class="campo__escrita" required value="<?= $video->getChannelLogo() ?>"
-                           placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
-                           id='canalLogo'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <input type="hidden" name="id" value="<?= $video->getId(); ?>">
-                </div>
-
-                <input class="formulario__botao" name="update" type="submit" value="Enviar"/>
-            </form>
-
-        </main>
-
-        <?php require_once __DIR__ . '/../../../components/closing-html.php';
+        $this->loadForm('update', $video);
     }
 
     #[NoReturn]
