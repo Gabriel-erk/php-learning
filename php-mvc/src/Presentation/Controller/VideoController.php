@@ -9,7 +9,7 @@ use JetBrains\PhpStorm\NoReturn;
 use PDOException;
 use Exception;
 
-class VideoController
+class VideoController implements Controller
 {
     public function __construct(private VideoRepository $videoRepository)
     {
