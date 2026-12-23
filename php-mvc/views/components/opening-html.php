@@ -20,7 +20,7 @@
 
         <div class="cabecalho__icones">
             <a href="../../enviar-video" class="cabecalho__videos"></a>
-            <a href="../pages/login.html" class="cabecalho__sair">Sair</a>
+            <a href="../login.html" class="cabecalho__sair">Sair</a>
         </div>
     </nav>
 

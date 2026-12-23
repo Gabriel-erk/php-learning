@@ -18,38 +18,8 @@ class VideoController implements Controller
     public function index(): void
     {
         $videos = $this->videoRepository->index();
-        // abaixo pode-se visualizar o processo de 'renderizar/carregar' um arquivo html, dentro de um método
-        require_once __DIR__ . '/../../../components/opening-html.php';
-        // é necessário esse fechamento para começar a carregar código html
-        ?>
-
-        <main>
-            <section>
-                <ul class="videos__container" alt="videos">
-                    <?php foreach ($videos as $video): ?>
-                        <li class="videos__item">
-                            <iframe width="100%" height="72%" src="<?= $video->getUrl(); ?>"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen></iframe>
-                            <div class="descricao-video">
-                                <img src="<?= $video->getChannelLogo() ?>" alt="logo do canal">
-                                <h3><?= $video->getTitle() ?></h3>
-                                <div class="acoes-video">
-                                    <a href="/editar-video?id=<?= $video->getId() ?>">Editar</a>
-                                    <form action="/excluir-video" method="post">
-                                        <input type="hidden" name="id" value="<?= $video->getId() ?>">
-                                        <button type="submit">Excluir</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </section>
-        </main>
-        <!-- é necessária essa abertura abaixo para carregar código PHP (e como se pode ver, não é necessário fechamento para a mesma) -->
-        <?php require_once __DIR__ . '/../../../components/closing-html.php';
+        // chamando minha view (página html) abaixo, assim, removemos o html que estava inserido neste método e conseguimos permitir que nosso controller apenas faça sua função: receber e tratar requisições (e devolvendo uma resposta/Response)
+        require_once  __DIR__ . '/../../../views/index.php';
     }
 
     /**
@@ -70,47 +40,7 @@ class VideoController implements Controller
 
         $title = $action == 'store' ? 'Envie' : 'Edite';
 
-        require_once __DIR__ . '/../../../components/opening-html.php'; ?>
-
-        <main class="container">
-
-            <form class="container__formulario" method="post">
-                <h2 class="formulario__titulo"><?= $title ?> um vídeo!</h2>
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="url">Link embed:</label>
-                    <!-- atributo value abaixo possui uma sintaxe diferente: $video?->getUrl() que diz que: caso esta váriavel/objeto NÃO for nullo, traga o valor dela que está procurando, aqui, estamos chamando o método getUrl do objeto $video, caso ele não for nullo (significa que o formulário é de atualização), chamamos o retorno do método getUrl, caso FOR nullo (significa que o formulário atual é inserção/'create') e ele não executa nada, deixa como nullo mesmo (como o if ternário que faziamos aqui e deixávamos '' caso a condição fosse falsa-->
-                    <input name="url" class="campo__escrita" required
-                           value="<?= $video?->getUrl() ?>"
-                           placeholder="Por exemplo: https://www.youtube.com/embed/FAY1K2aUg5g" id='url'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="titulo">Titulo do vídeo:</label>
-                    <input name="title" class="campo__escrita" required
-                           value="<?= $video?->getTitle() ?>"
-                           placeholder="Neste campo, dê o nome do vídeo"
-                           id='titulo'/>
-                </div>
-
-                <div class="formulario__campo">
-                    <label class="campo__etiqueta" for="canalLogo">Link da logo:</label>
-                    <input name="channel_logo" class="campo__escrita" required
-                           value="<?= $video?->getChannelLogo() ?>"
-                           placeholder="Por exemplo: https://yt3.ggpht.com/zlYQzUlo5eWdlJMe9pUU4xkwFiB8cTGaqNglt0H_3Eyik9JMUVpcOknpnhngwWn56eg7zDsTpA=s48-c-k-c0x00ffffff-no-rj"
-                           id='canalLogo'/>
-                </div>
-
-                <?php if ($action == 'update'): ?>
-                    <input type="hidden" name="id" value="<?= $video->getId() ?>">
-                <?php endif; ?>
-
-                <!-- nesse ponto, o valor de action é update ou create (se adequando a minha lógica dos métodos)-->
-                <input class="formulario__botao" name="<?= $action ?>" type="submit" value="Enviar"/>
-            </form>
-
-        </main>
-
-        <?php require_once __DIR__ . '/../../../components/closing-html.php';
+        require_once __DIR__ . '/../../../views/form.php';
     }
 
     public function store(): void
