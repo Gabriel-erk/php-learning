@@ -13,6 +13,8 @@ return [
     // método acima mais comumente usado, porém, no meu caso, diferente do código do instrutor, no meu arquivo principal, para chamar as rotas (public/indexBeforeSettingRoute.php) eu não uso apenas um método ao final do código, eu uso um método para CADA vez que entra em um if (se é uma rota ou não) logo, eu não posso simplesmente retornar o nome da classe que será utilizada, será uma abordagem melhor devolver logo uma instância da classe (passando sua dependência/injetando sua dependência aqui mesmo) como valor para cada chave do array associativo abaixo
     'GET|/' => new VideoController($videoRepository),
     'GET|/enviar-video' => new VideoController($videoRepository),
+    'POST|/enviar-video' => new VideoController($videoRepository),
     'GET|/editar-video' => new VideoController($videoRepository),
+    'POST|/editar-video' => new VideoController($videoRepository),
     'GET|/excluir-video' => new VideoController($videoRepository)
 ];

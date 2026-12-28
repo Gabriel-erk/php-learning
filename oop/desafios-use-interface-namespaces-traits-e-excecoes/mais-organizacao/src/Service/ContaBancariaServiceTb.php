@@ -40,7 +40,7 @@ class ContaBancariaServiceTb
         return "O saldo atual da conta {$conta->tipoConta->name} do cliente {$conta->cliente->nome} é de R$ {$conta->getSaldo()}.";
     }
 
-    // método para facilitar meus testes no index.php
+    // método para facilitar meus testes no indexBeforeSettingRoute.php
     public function saldo(ContaBancariaTb $conta): float
     {
         return $conta->getSaldo();

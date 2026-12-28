@@ -14,8 +14,8 @@
     </header>
     <main>
         <?php
-        // variavel superglobal $_GET que traz os dados enviados via URL (ou seja, vai me trazer os dados que foram enviados pelo formulário lá do ex004/index.php quando cliquei em "enviar", pois o action do form está apontando para este arquivo cad.php (este arquivo aqui))
-        // na tela será mostrado um array associativo com os dados enviados via URL (ou seja, o campo "nome" e o campo "sobrenome" que foram preenchidos lá no formulário do ex004/index.php)
+        // variavel superglobal $_GET que traz os dados enviados via URL (ou seja, vai me trazer os dados que foram enviados pelo formulário lá do ex004/indexBeforeSettingRoute.php quando cliquei em "enviar", pois o action do form está apontando para este arquivo cad.php (este arquivo aqui))
+        // na tela será mostrado um array associativo com os dados enviados via URL (ou seja, o campo "nome" e o campo "sobrenome" que foram preenchidos lá no formulário do ex004/indexBeforeSettingRoute.php)
         $nome = $_GET['nome'] ?? 'Nome não informado';
         $sobrenome = $_GET['sobrenome'] ?? 'Sobrenome não informado';
 

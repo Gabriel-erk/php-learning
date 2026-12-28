@@ -24,7 +24,7 @@ spl_autoload_register(function (string $className) {
     * explicando o pq da concatenação com "\" logo abaixo 
     * /src pq logo abaixo irei concatenar essa váriavel $caminho com "__DIR__" que me traz o caminho desde c: até essa pasta em que estamos, e sem essa "\" antes do src bugaria e ele não entenderia que "src" é OUTRA pasta depois da última que __DIR__ me traz
     * __DIR__ me entrega isso: c:\\dev\\php-primeiros-passos\\php-criando-sua-aplicacao\\screen-match, sem o '\' no src abaixo, ficaria: c:\\dev\\php-primeiros-passos\\php-criando-sua-aplicacao\\screen-matchsrc e não do jeito que queremos, que é acessar uma sub-pasta dentro da última pasta que ele me trouxe "screen-match", ficando c:\\dev\\php-primeiros-passos\\php-criando-sua-aplicacao\\screen-match\src 
-    * como este autoload já esta chamando o diretório completo com "__DIR__", qualquer lugar que eu chama-lo irá funcionar, pois já esta na "pasta certa", no nosso caso, a pasta raiz do sistema, juntamente do executavel (index.php)
+    * como este autoload já esta chamando o diretório completo com "__DIR__", qualquer lugar que eu chama-lo irá funcionar, pois já esta na "pasta certa", no nosso caso, a pasta raiz do sistema, juntamente do executavel (indexBeforeSettingRoute.php)
     */
     $caminhoCompleto = __DIR__ . DIRECTORY_SEPARATOR . $caminho;
     /* 

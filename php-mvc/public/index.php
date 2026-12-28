@@ -27,9 +27,9 @@ $controller = $routes["$httpMethod|$pathInfo"];
 
 if ("$httpMethod|$pathInfo" == 'GET|/') {
     $controller->index();
-} else if ("$httpMethod|$pathInfo" == 'GET|/enviar-video') {
+} else if ("$httpMethod|$pathInfo" == 'GET|/enviar-video' || "$httpMethod|$pathInfo" == 'POST|/enviar-video') {
     $controller->store();
-} else if ("$httpMethod|$pathInfo" == 'GET|/editar-video') {
+} else if ("$httpMethod|$pathInfo" == 'GET|/editar-video' || "$httpMethod|$pathInfo" == 'POST|/editar-video') {
     $controller->update();
 } else if ("$httpMethod|$pathInfo" == 'GET|/excluir-video') {
     $controller->destroy();
