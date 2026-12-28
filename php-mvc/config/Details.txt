@@ -1,0 +1,3 @@
+Pasta de configurações de:
+- Dependências de arquivos que terão parâmetros
+- Rotas (nosso caso) e etc
