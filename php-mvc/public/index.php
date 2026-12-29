@@ -33,4 +33,8 @@ if ("$httpMethod|$pathInfo" == 'GET|/') {
     $controller->update();
 } else if ("$httpMethod|$pathInfo" == 'POST|/excluir-video') {
     $controller->delete();
+} else {
+    // se chegar até aqui, significa que o conjunto: MÉTODO_HTTP|URL (ex: POST|/enviar-video) não existe
+    // código abaixo nos entrega uma página de código de status http 404 (recurso não encontrado, recurso == url procurada)
+    http_response_code(404);
 }
