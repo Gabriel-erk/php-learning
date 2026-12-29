@@ -16,5 +16,5 @@ return [
     'POST|/enviar-video' => new VideoController($videoRepository),
     'GET|/editar-video' => new VideoController($videoRepository),
     'POST|/editar-video' => new VideoController($videoRepository),
-    'GET|/excluir-video' => new VideoController($videoRepository)
+    'POST|/excluir-video' => new VideoController($videoRepository)
 ];

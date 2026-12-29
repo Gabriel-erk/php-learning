@@ -45,8 +45,8 @@ class VideoController implements Controller
 
     public function store(): void
     {
-        // se existir um input com o id 'create', entra no if para realizar a inserção do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
-        if ($_POST['create']) {
+        // se existir um input com o id 'store', entra no if para realizar a inserção do video no banco, se não, retorna para a tela inicial com a váriavel $sucesso com valor igual a 0
+        if ($_POST['store']) {
             $video = new Video(
                     null,
                     $_POST['title'],

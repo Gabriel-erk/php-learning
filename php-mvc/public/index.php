@@ -31,6 +31,6 @@ if ("$httpMethod|$pathInfo" == 'GET|/') {
     $controller->store();
 } else if ("$httpMethod|$pathInfo" == 'GET|/editar-video' || "$httpMethod|$pathInfo" == 'POST|/editar-video') {
     $controller->update();
-} else if ("$httpMethod|$pathInfo" == 'GET|/excluir-video') {
-    $controller->destroy();
+} else if ("$httpMethod|$pathInfo" == 'POST|/excluir-video') {
+    $controller->delete();
 }
